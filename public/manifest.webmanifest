@@ -1,0 +1,16 @@
+{
+  "name": "Kshetra Systems",
+  "short_name": "Kshetra",
+  "description": "Independent software development and technology solutions company originating from Uttar Pradesh, India.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F7F4EE",
+  "theme_color": "#252B3A",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

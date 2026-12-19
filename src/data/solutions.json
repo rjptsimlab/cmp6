@@ -1,0 +1,100 @@
+[
+  {
+    "id": "business-management-software",
+    "index": "01",
+    "title": "Business Management Software",
+    "summary": "Custom operational tools that bring orders, approvals, teams, and daily reporting into one organized system.",
+    "challenges": "Growing organizations frequently outgrow scattered spreadsheets and messaging groups, losing visibility across branches and departments.",
+    "useCases": [
+      "Multi-department request and approval routing",
+      "Inventory, vendor, and purchase order tracking",
+      "Daily operations dashboards and exportable reports"
+    ],
+    "idealFor": "Trading houses, mid-sized enterprises, and service operations",
+    "relatedServiceSlug": "software-development"
+  },
+  {
+    "id": "education-management-platforms",
+    "index": "02",
+    "title": "Education Management Platforms",
+    "summary": "Structured digital platforms that simplify administration, scheduling, communication, and academic record-keeping.",
+    "challenges": "Institutions balance admissions, attendance, timetables, notices, and parent or student communication across large cohorts.",
+    "useCases": [
+      "Admissions intake and structured student record systems",
+      "Timetable coordination, attendance, and examination workflows",
+      "Parent, faculty, and student communication portals"
+    ],
+    "idealFor": "Schools, colleges, coaching institutes, and training academies",
+    "relatedServiceSlug": "web-development"
+  },
+  {
+    "id": "healthcare-applications",
+    "index": "03",
+    "title": "Healthcare Applications",
+    "summary": "Calm, dependable digital tools designed to support clinic workflows, scheduling, and accessible patient communication.",
+    "challenges": "Care teams need fast, low-friction software that reduces desk bottlenecks while keeping patient records clear and organized.",
+    "useCases": [
+      "Appointment scheduling and queue coordination",
+      "Structured intake forms and follow-up reminders",
+      "Staff coordination portals and pharmacy inventory tracking"
+    ],
+    "idealFor": "Clinics, diagnostic centers, and healthcare support providers",
+    "relatedServiceSlug": "mobile-development"
+  },
+  {
+    "id": "custom-enterprise-applications",
+    "index": "04",
+    "title": "Custom Enterprise Applications",
+    "summary": "Role-based web and mobile applications built to fit specialized internal processes and connect existing systems.",
+    "challenges": "Complex businesses need clear governance, permissions, and audit trails without cluttering the interface for daily staff.",
+    "useCases": [
+      "Internal knowledge and policy portals with role-based access",
+      "Field reporting systems synced with central office dashboards",
+      "API bridges linking legacy software with modern interfaces"
+    ],
+    "idealFor": "Multi-location businesses and institutional teams",
+    "relatedServiceSlug": "software-development"
+  },
+  {
+    "id": "workflow-automation",
+    "index": "05",
+    "title": "Workflow Automation",
+    "summary": "Targeted automation that removes repetitive data entry, handoff delays, and manual status chasing.",
+    "challenges": "Valuable staff time disappears into copying records between forms, emails, PDFs, and spreadsheets.",
+    "useCases": [
+      "Automated form capture, validation, and notification routing",
+      "Scheduled report generation and structured email digests",
+      "Rule-based reconciliation between internal software tools"
+    ],
+    "idealFor": "Operations, finance, HR, and administrative departments",
+    "relatedServiceSlug": "ai-solutions"
+  },
+  {
+    "id": "ai-powered-applications",
+    "index": "06",
+    "title": "AI-Powered Applications",
+    "summary": "Practical software interfaces combining reliable business rules with modern language and document intelligence.",
+    "challenges": "Teams want tangible efficiency gains from AI while preserving transparency, data discipline, and human review.",
+    "useCases": [
+      "Structured data extraction from invoices, briefs, and forms",
+      "Searchable internal document assistants with clear citations",
+      "Assisted categorization and drafting for support inquiries"
+    ],
+    "idealFor": "Knowledge-heavy teams, support units, and modern digital products",
+    "relatedServiceSlug": "ai-solutions"
+  },
+  {
+    "id": "digital-transformation",
+    "index": "07",
+    "title": "Digital Transformation",
+    "summary": "Step-by-step modernization plans that help traditional organizations transition smoothly from paper and legacy workflows.",
+    "challenges": "Rushed overhauls disrupt teams; successful modernization happens through clear priorities, training, and incremental adoption.",
+    "useCases": [
+      "Auditing manual bottlenecks and mapping realistic digital phases",
+      "Replacing legacy paper registers with responsive web/mobile tools",
+      "Supporting staff onboarding, documentation, and gradual rollout"
+    ],
+    "idealFor": "Established businesses, family enterprises, and regional institutions",
+    "relatedServiceSlug": "cloud-solutions"
+  }
+]

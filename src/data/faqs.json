@@ -1,0 +1,82 @@
+[
+  {
+    "category": "General",
+    "question": "What does Kshetra Systems do?",
+    "answer": "We plan, design, and build practical software—including custom business systems, web applications, mobile apps, UI/UX design systems, workflow automation, and cloud deployment setups—focused on clear everyday utility."
+  },
+  {
+    "category": "General",
+    "question": "Where is the company located?",
+    "answer": "We originate from Uttar Pradesh, India (Lucknow region). Exact public office details remain editable placeholders until confirmed; discussions can be scheduled remotely or by prior arrangement."
+  },
+  {
+    "category": "General",
+    "question": "Which types of organizations can work with you?",
+    "answer": "We are structured to collaborate with startups, small and mid-sized businesses, educational and healthcare institutions, and established organizations seeking thoughtful software modernization."
+  },
+  {
+    "category": "General",
+    "question": "Do you work with early-stage startups?",
+    "answer": "Yes. We help founders clarify scope, prototype core user flows, and build maintainable first releases without unnecessary complexity."
+  },
+  {
+    "category": "Development",
+    "question": "How does a project typically begin?",
+    "answer": "We start with an honest discussion about your goal and current friction, then translate requirements into a structured scope, phased roadmap, and interface plan before writing production code."
+  },
+  {
+    "category": "Development",
+    "question": "Do we need a finished specification document before reaching out?",
+    "answer": "No. A plain summary of your problem, users, and priorities—or a completed optional Project Brief—is enough to start a productive conversation."
+  },
+  {
+    "category": "Development",
+    "question": "Can existing software or websites be improved instead of rebuilt?",
+    "answer": "Yes. We review existing codebases, usability bottlenecks, and data structures first to recommend targeted improvements whenever a full rebuild is unnecessary."
+  },
+  {
+    "category": "Development",
+    "question": "Can third-party APIs and existing tools be integrated?",
+    "answer": "Whenever external services provide documented APIs or structured exports, we design resilient integration layers with clear error handling."
+  },
+  {
+    "category": "Commercial",
+    "question": "How is project pricing determined?",
+    "answer": "Estimates depend on actual functional scope, integrations, design complexity, and maintenance expectations. We do not publish generic fixed pricing without understanding your requirements first."
+  },
+  {
+    "category": "Commercial",
+    "question": "Are milestone-based schedules possible?",
+    "answer": "Yes. Structured phases linked to clear deliverables allow both sides to review progress transparently before advancing to subsequent stages."
+  },
+  {
+    "category": "Commercial",
+    "question": "What helps prepare an accurate estimate?",
+    "answer": "Sharing your project objective, target users, required platforms, must-have features, existing systems, and desired timeline through our Project Brief builder provides the clearest starting point."
+  },
+  {
+    "category": "Commercial",
+    "question": "Are ongoing maintenance services available?",
+    "answer": "Maintenance options—covering updates, bug fixes, backup reviews, and scoped future phases—can be agreed separately based on what your application genuinely needs."
+  },
+  {
+    "category": "Technical",
+    "question": "Which technologies are supported?",
+    "answer": "Depending on project needs, we commonly work with React, Next.js, TypeScript, Node.js, Express, Python, React Native, Flutter, PostgreSQL, MongoDB, MySQL, Docker, and cloud deployment pipelines."
+  },
+  {
+    "category": "Technical",
+    "question": "Can applications be deployed to our own cloud infrastructure?",
+    "answer": "Yes. We configure deployments so your organization retains full administrative ownership of domains, repositories, and hosting accounts."
+  },
+  {
+    "category": "Technical",
+    "question": "Is source code provided upon project completion?",
+    "answer": "Source code and handover documentation are structured for full client ownership under the agreed engagement terms."
+  },
+  {
+    "category": "Technical",
+    "question": "How are database migrations and backups planned?",
+    "answer": "We plan schema migrations carefully before production rollouts and document repeatable backup intervals appropriate to the chosen database platform."
+  }
+]

@@ -1,0 +1,404 @@
+[
+  {
+    "slug": "software-development",
+    "index": "01",
+    "title": "Custom Software Development",
+    "shortTitle": "Software Development",
+    "summary": "Tailored business software, enterprise applications, workflow management, and API-based platforms built around your exact operations.",
+    "tagline": "Structured systems designed to replace fragmented manual work.",
+    "capabilities": [
+      "Custom business software",
+      "Enterprise applications",
+      "Workflow management",
+      "Administrative systems",
+      "Data management platforms",
+      "API-based applications"
+    ],
+    "meaning": "Custom software development focuses on creating applications specifically shaped for your operational requirements—rather than forcing your team to adapt to rigid, disconnected off-the-shelf tools.",
+    "problemsAddressed": [
+      "Teams relying on scattered spreadsheets, chat threads, and manual reconciliations",
+      "Legacy tools that slow down approvals, reporting, and day-to-day coordination",
+      "Disconnected departments lacking a single, reliable source of operational truth",
+      "Off-the-shelf software carrying unnecessary complexity while missing essential workflows"
+    ],
+    "whoNeedsThis": [
+      "Small and mid-sized organizations outgrowing spreadsheets and manual registers",
+      "Multi-department teams requiring structured permissions and audit clarity",
+      "Founders turning specialized domain processes into custom digital platforms"
+    ],
+    "whatWeBuild": [
+      "Internal management portals and role-based dashboards",
+      "Inventory, procurement, and operations tracking systems",
+      "Approval workflows and automated document generation tools",
+      "API integrations connecting existing accounting, CRM, or ERP software"
+    ],
+    "applications": [
+      "Operational coordination across branches and field offices",
+      "Educational institutions managing admissions, attendance, and administration",
+      "Healthcare clinics streamlining patient intake and records",
+      "Distribution and manufacturing teams coordinating orders and dispatch"
+    ],
+    "approachSteps": [
+      { "phase": "Discovery & Mapping", "detail": "Document current workflows, bottlenecks, user roles, and reporting expectations." },
+      { "phase": "Data & Architecture Design", "detail": "Plan relational models, permissions, and integration boundaries before coding." },
+      { "phase": "Iterative Engineering", "detail": "Deliver working modules in clear stages so your team can review early." },
+      { "phase": "Rollout & Maintenance", "detail": "Support onboarding, documentation, fixes, and thoughtful future enhancements." }
+    ],
+    "projectLifecycle": [
+      "Workflow audit and scope definition",
+      "Data modeling and wireframe approval",
+      "Phased module engineering and staging demos",
+      "User acceptance testing and team onboarding",
+      "Production rollout and agreed maintenance"
+    ],
+    "clientInvolvement": "Moderate during discovery and weekly staging reviews; minimal disruption during core build sprints once priorities and data samples are shared.",
+    "maintenanceSupport": "Optional post-launch care covering bug fixes, dependency updates, backup reviews, and scoped enhancement phases agreed transparently.",
+    "techOptions": ["TypeScript", "React", "Node.js", "Express", "Python", "PostgreSQL", "MongoDB"],
+    "relatedSlugs": ["web-development", "cloud-solutions", "ui-ux-design"],
+    "faqs": [
+      {
+        "question": "When does custom software make more sense than a ready-made tool?",
+        "answer": "Custom software is worthwhile when your processes are unique, when multiple spreadsheets and manual handoffs slow down daily work, or when off-the-shelf licenses fail to fit how your team actually operates."
+      },
+      {
+        "question": "Can a custom system connect with tools we already use?",
+        "answer": "Yes. Whenever existing tools expose APIs or structured exports, we design clean integration layers so data moves reliably without double entry."
+      }
+    ]
+  },
+  {
+    "slug": "web-development",
+    "index": "02",
+    "title": "Web Development",
+    "shortTitle": "Web Development",
+    "summary": "Fast, accessible, and maintainable corporate websites, web applications, customer portals, e-commerce systems, and PWAs.",
+    "tagline": "Modern web experiences built for readability, speed, and longevity.",
+    "capabilities": [
+      "Corporate websites",
+      "Dynamic websites",
+      "Web applications",
+      "Customer portals",
+      "E-commerce systems",
+      "Progressive web applications"
+    ],
+    "meaning": "Web development brings together visual restraint, semantic markup, responsive engineering, and reliable backend logic to give organizations a credible, useful presence on the browser.",
+    "problemsAddressed": [
+      "Outdated or cluttered websites that fail to communicate trust or clarity",
+      "Slow, poorly structured pages that perform badly on mobile connections",
+      "Difficult content updates requiring constant developer intervention",
+      "Customer inquiries and service requests stuck in manual email loops"
+    ],
+    "whoNeedsThis": [
+      "Organizations seeking an original, credible digital presence",
+      "Product teams launching browser-first SaaS platforms or portals",
+      "Retailers and wholesalers building structured online catalogs"
+    ],
+    "whatWeBuild": [
+      "Corporate and institutional websites with clean editorial architecture",
+      "Interactive browser-based web applications and SaaS interfaces",
+      "Streamlined e-commerce storefronts and B2B catalog systems",
+      "Secure customer, partner, and vendor self-service portals"
+    ],
+    "applications": [
+      "New and established companies establishing a modern digital presence",
+      "Retailers expanding into direct online discovery and ordering",
+      "Service firms offering structured booking, inquiry, or client document access",
+      "Organizations preparing scalable content-managed web platforms"
+    ],
+    "approachSteps": [
+      { "phase": "Content & Structure", "detail": "Organize page hierarchy, messaging clarity, and SEO foundations." },
+      { "phase": "Responsive Interface Design", "detail": "Design cleanly for desktop, tablet, and mobile viewports from the start." },
+      { "phase": "Frontend & API Build", "detail": "Engineer fast, accessible components with clean data separation." },
+      { "phase": "Performance & Launch", "detail": "Verify accessibility, metadata, responsive breakpoints, and deployment health." }
+    ],
+    "projectLifecycle": [
+      "Sitemap and content inventory",
+      "Responsive layout prototypes",
+      "Component engineering and data integration",
+      "Cross-device QA and SEO verification",
+      "Deployment, analytics readiness, and handover"
+    ],
+    "clientInvolvement": "Collaboration on business copy, brand assets, and timely feedback at the wireframe and staging preview stages.",
+    "maintenanceSupport": "Available for content structure updates, security patches, browser compatibility checks, and iterative page additions.",
+    "techOptions": ["React", "Next.js", "TypeScript", "Tailwind CSS", "Node.js", "PostgreSQL"],
+    "relatedSlugs": ["ui-ux-design", "software-development", "cloud-solutions"],
+    "faqs": [
+      {
+        "question": "Will our website work cleanly on mobile phones?",
+        "answer": "Every layout is designed and tested across desktop, laptop, tablet, and mobile widths with readable typography, touch-friendly controls, and zero horizontal overflow."
+      },
+      {
+        "question": "Can we edit content later without rewriting code?",
+        "answer": "We separate content data from presentation components so the site can be maintained directly through structured files or connected to a headless CMS or admin panel when needed."
+      }
+    ]
+  },
+  {
+    "slug": "mobile-development",
+    "index": "03",
+    "title": "Mobile Application Development",
+    "shortTitle": "Mobile Applications",
+    "summary": "Practical Android, iOS, and cross-platform applications plus business mobile tools and dashboards built for daily use.",
+    "tagline": "Mobile-first software that respects attention, bandwidth, and battery.",
+    "capabilities": [
+      "Android applications",
+      "iOS applications",
+      "Cross-platform applications",
+      "Business mobile applications",
+      "Mobile dashboards"
+    ],
+    "meaning": "Mobile application development turns essential workflows—from customer services to field operations—into responsive, intuitive apps that feel natural in the hand.",
+    "problemsAddressed": [
+      "Field teams struggling with desktop-heavy portals on phone screens",
+      "Customers abandoning slow or confusing mobile web journeys",
+      "Lack of structured notifications, offline resilience, or simple task capture",
+      "High maintenance cost of running two unrelated native codebases unnecessarily"
+    ],
+    "whoNeedsThis": [
+      "Service and healthcare teams offering simple booking or updates on phones",
+      "Operations teams needing mobile attendance, site visits, or dispatch logs",
+      "Founders building consumer or B2B companion apps alongside a web platform"
+    ],
+    "whatWeBuild": [
+      "Customer-facing Android and iOS mobile applications",
+      "Cross-platform business and companion apps using shared codebases",
+      "Field-service, delivery, and attendance capture utilities",
+      "Mobile portals connected to existing web backends and APIs"
+    ],
+    "applications": [
+      "Healthcare and clinic appointment companions",
+      "Education apps for timetables, notices, and academic communication",
+      "Retail ordering and customer loyalty apps",
+      "Operations teams tracking site visits, inventory, or inspections"
+    ],
+    "approachSteps": [
+      { "phase": "User Journey Definition", "detail": "Prioritize the essential mobile tasks and strip away screen clutter." },
+      { "phase": "Interactive Prototyping", "detail": "Validate navigation patterns and thumb-reach ergonomics early." },
+      { "phase": "Cross-Platform Build", "detail": "Develop, optimize, and test across screen sizes and network conditions." },
+      { "phase": "Store Readiness & Care", "detail": "Prepare release builds, store listings, and ongoing maintenance plans." }
+    ],
+    "projectLifecycle": [
+      "Core task prioritization and device scope",
+      "Clickable mobile flow prototype",
+      "Cross-platform build and API sync",
+      "Device testing on modest hardware and networks",
+      "Release packaging and post-launch updates"
+    ],
+    "clientInvolvement": "Testing milestone builds on real Android/iOS phones and confirming app store account ownership and policy texts.",
+    "maintenanceSupport": "Planned updates for OS version shifts, crash monitoring, API alignment, and staged feature improvements.",
+    "techOptions": ["React Native", "Flutter", "TypeScript", "Node.js", "REST APIs", "PostgreSQL"],
+    "relatedSlugs": ["ui-ux-design", "web-development", "software-development"],
+    "faqs": [
+      {
+        "question": "Should we build natively or cross-platform?",
+        "answer": "For most business and customer applications, a cross-platform approach such as React Native or Flutter delivers consistent quality on Android and iOS with lower long-term maintenance overhead."
+      },
+      {
+        "question": "Can the mobile app share data with our website?",
+        "answer": "Yes. Both web and mobile applications can connect to a unified backend API and database so records stay synchronized."
+      }
+    ]
+  },
+  {
+    "slug": "ai-solutions",
+    "index": "04",
+    "title": "AI & Automation Solutions",
+    "shortTitle": "AI & Automation",
+    "summary": "Measured AI integrations, assistants, document processing, workflow automation, data extraction, and intelligent search.",
+    "tagline": "Applied intelligence anchored to real documents, data, and workflows.",
+    "capabilities": [
+      "AI integration",
+      "AI assistants",
+      "Document processing",
+      "Workflow automation",
+      "Data extraction",
+      "Intelligent search",
+      "LLM-powered applications"
+    ],
+    "meaning": "We focus on grounded uses of modern AI—such as document extraction, structured search, summarization, and workflow routing—where automation saves real time and keeps humans in control.",
+    "problemsAddressed": [
+      "Hours spent reading, sorting, or extracting fields from repetitive documents",
+      "Knowledge scattered across PDFs, manuals, and internal records",
+      "High volumes of routine inquiries awaiting triage and categorization",
+      "Uncertainty about how to adopt AI safely without exposing sensitive data"
+    ],
+    "whoNeedsThis": [
+      "Administrative and operations teams processing repetitive PDFs or forms",
+      "Organizations wanting reliable internal document search with citations",
+      "Product teams adding targeted assisted workflows into existing apps"
+    ],
+    "whatWeBuild": [
+      "Document parsing, classification, and structured data extraction workflows",
+      "Internal knowledge search interfaces with clear source references",
+      "Assisted drafting, summarization, and support triage tools",
+      "Thoughtful AI API integrations embedded inside existing software"
+    ],
+    "applications": [
+      "Administrative teams handling forms, invoices, and compliance documents",
+      "Educational and research organizations indexing study materials",
+      "Enterprise support desks organizing recurring customer questions",
+      "Operations teams combining rule-based automation with AI checks"
+    ],
+    "approachSteps": [
+      { "phase": "Feasibility Review", "detail": "Identify where AI genuinely helps versus where deterministic rules are better." },
+      { "phase": "Data & Guardrails", "detail": "Define privacy boundaries, review workflows, and fallback behavior." },
+      { "phase": "Focused Pilot", "detail": "Build a narrow, measurable workflow tested on real representative examples." },
+      { "phase": "Production Integration", "detail": "Embed into your team’s interface with human oversight and monitoring." }
+    ],
+    "projectLifecycle": [
+      "Use-case qualification against deterministic alternatives",
+      "Privacy, API cost, and human-review design",
+      "Evaluation pilot on representative documents",
+      "Interface integration and fallback states",
+      "Quality sampling and prompt/workflow tuning"
+    ],
+    "clientInvolvement": "Providing anonymized representative examples for testing and defining acceptable human-review rules for sensitive decisions.",
+    "maintenanceSupport": "Monitoring API changes, cost limits, evaluation accuracy drift, and rule adjustments as workflows evolve.",
+    "techOptions": ["Python", "Node.js", "LLM Integrations", "AI APIs", "PostgreSQL", "React"],
+    "relatedSlugs": ["software-development", "cloud-solutions", "web-development"],
+    "faqs": [
+      {
+        "question": "Do we need a large dataset before exploring AI automation?",
+        "answer": "Not always. Many practical workflow improvements—such as summarizing notes, organizing documents, or assisting search—can begin with modern language model APIs and clear evaluation rules."
+      },
+      {
+        "question": "How do you keep AI features reliable?",
+        "answer": "We scope narrow tasks, preserve clear human review points for important decisions, and avoid promising autonomous accuracy where verification is essential."
+      }
+    ]
+  },
+  {
+    "slug": "ui-ux-design",
+    "index": "05",
+    "title": "UI/UX & Product Design",
+    "shortTitle": "UI/UX Design",
+    "summary": "User research, wireframing, prototyping, interface design, design systems, and usability improvements grounded in clarity.",
+    "tagline": "Design grounded in proportion, hierarchy, and human comprehension.",
+    "capabilities": [
+      "User research",
+      "Wireframing",
+      "Prototyping",
+      "Interface design",
+      "Design systems",
+      "Usability improvements"
+    ],
+    "meaning": "Good design is more than surface polish. It organizes information cleanly, reduces hesitation, and creates a coherent visual language that holds together as a product grows.",
+    "problemsAddressed": [
+      "Crowded screens where users struggle to find their primary action",
+      "Inconsistent components built differently across product pages",
+      "Expensive rework caused by building features before testing the flow",
+      "Weak accessibility, cramped mobile layouts, and poor contrast"
+    ],
+    "whoNeedsThis": [
+      "Founders validating a new product flow before funding full development",
+      "Established software teams untangling cluttered legacy screens",
+      "Organizations seeking a distinctive, calm visual identity on the web"
+    ],
+    "whatWeBuild": [
+      "Information architecture, user journeys, and low-fidelity wireframes",
+      "High-fidelity responsive interface designs for web and mobile",
+      "Reusable component libraries and documented design systems",
+      "Clickable prototypes for stakeholder alignment and usability feedback"
+    ],
+    "applications": [
+      "Early-stage founders shaping a clear first product version",
+      "Organizations redesigning aging internal portals for usability",
+      "Engineering teams needing consistent typography and component tokens",
+      "Public-facing brands seeking an original, uncluttered digital identity"
+    ],
+    "approachSteps": [
+      { "phase": "Context & Audit", "detail": "Review user goals, existing screens, and sources of confusion." },
+      { "phase": "Structure & Wireframes", "detail": "Establish layout rhythm, navigation clarity, and task flows." },
+      { "phase": "Visual System", "detail": "Craft typography, color contrast, spacing, and reusable component states." },
+      { "phase": "Developer Handoff", "detail": "Document responsive rules, accessibility notes, and interaction behavior." }
+    ],
+    "projectLifecycle": [
+      "Stakeholder and user-task interviews",
+      "Heuristic audit and journey mapping",
+      "Low-fidelity wireframe validation",
+      "High-fidelity system and responsive specs",
+      "Engineering pairing during implementation"
+    ],
+    "clientInvolvement": "Sharing real user feedback, participating in walkthrough reviews, and confirming visual tone preferences.",
+    "maintenanceSupport": "System expansions as new product modules emerge, plus periodic usability reviews against live usage patterns.",
+    "techOptions": ["Design Systems", "Wireframing", "Interactive Prototyping", "WCAG Accessibility", "Tailwind CSS"],
+    "relatedSlugs": ["web-development", "mobile-development", "software-development"],
+    "faqs": [
+      {
+        "question": "Can we engage for design before committing to full development?",
+        "answer": "Yes. Starting with structured flows and an interactive prototype is one of the clearest ways to refine scope, align stakeholders, and avoid unnecessary engineering cost."
+      },
+      {
+        "question": "Do your designs account for accessibility?",
+        "answer": "We prioritize legible type scales, reliable color contrast, visible keyboard focus states, and plain labels across both desktop and mobile layouts."
+      }
+    ]
+  },
+  {
+    "slug": "cloud-solutions",
+    "index": "06",
+    "title": "Cloud & Infrastructure",
+    "shortTitle": "Cloud Solutions",
+    "summary": "Application deployment, database architecture, cloud integration, monitoring, backup planning, and technical maintenance.",
+    "tagline": "Quiet reliability beneath every application you run.",
+    "capabilities": [
+      "Application deployment",
+      "Database architecture",
+      "Cloud integration",
+      "Monitoring",
+      "Backup planning",
+      "Technical maintenance"
+    ],
+    "meaning": "Software only delivers value when it runs consistently, recovers gracefully, and stays maintainable. We structure deployment foundations that match your actual scale without unnecessary overhead.",
+    "problemsAddressed": [
+      "Fragile manual deployments that risk downtime during updates",
+      "Unclear backups, missing environment separation, or undocumented setups",
+      "Over-provisioned cloud bills disconnected from real traffic",
+      "Applications stalling when original contractors move on"
+    ],
+    "whoNeedsThis": [
+      "Organizations preparing new applications for dependable public launch",
+      "Teams transitioning from ad-hoc manual server updates to repeatable pipelines",
+      "Businesses needing clean database backups and documented handover"
+    ],
+    "whatWeBuild": [
+      "Structured staging and production deployment workflows",
+      "Containerized services and automated build/test pipelines",
+      "Database backup, security hygiene, and access configuration",
+      "Ongoing application health checks and technical maintenance"
+    ],
+    "applications": [
+      "Growing web and mobile platforms preparing for stable public rollout",
+      "Organizations migrating legacy local tools to managed cloud hosting",
+      "Teams standardizing repeatable Docker and CI/CD release processes",
+      "Businesses needing clear architecture documentation and handover"
+    ],
+    "approachSteps": [
+      { "phase": "Baseline Assessment", "detail": "Review current hosting, dependencies, risks, and cost structure." },
+      { "phase": "Architecture Plan", "detail": "Choose simple, appropriately sized services and clear access boundaries." },
+      { "phase": "Automation & Setup", "detail": "Configure repeatable deployments, backups, and environment variables." },
+      { "phase": "Documentation & Care", "detail": "Hand over clear runbooks and provide steady maintenance as required." }
+    ],
+    "projectLifecycle": [
+      "Current infrastructure and risk audit",
+      "Right-sized environment topology plan",
+      "Deployment, CI/CD, and backup configuration",
+      "Recovery drill and access verification",
+      "Runbook handover and ongoing checks"
+    ],
+    "clientInvolvement": "Providing account ownership access securely and reviewing cost ceilings and backup retention expectations.",
+    "maintenanceSupport": "Scheduled dependency updates, certificate checks, backup verification, and uptime health reviews under clear terms.",
+    "techOptions": ["Cloud Services", "Docker", "CI/CD", "Linux", "PostgreSQL", "Monitoring Basics"],
+    "relatedSlugs": ["software-development", "web-development", "ai-solutions"],
+    "faqs": [
+      {
+        "question": "Do small organizations need complex cloud setups?",
+        "answer": "No. We prefer clean, understandable architectures that are economical to run and easy for your team to maintain, scaling up only when real demand calls for it."
+      },
+      {
+        "question": "Will we retain ownership of our hosting accounts and code?",
+        "answer": "Yes. Everything is structured so your organization retains full ownership and administrative control over repositories, domains, and infrastructure accounts."
+      }
+    ]
+  }
+]

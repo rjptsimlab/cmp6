@@ -1,0 +1,232 @@
+[
+  {
+    "id": "education",
+    "index": "01",
+    "name": "Education",
+    "summary": "Supporting schools, colleges, and learning institutions with clear administrative software and student-friendly portals.",
+    "challenges": [
+      "Paper-heavy admissions, attendance, and examination administration",
+      "Fragmented communication between faculty, students, and families",
+      "Limited visibility into schedules, resources, and academic calendars"
+    ],
+    "possibleSolutions": [
+      "Student and admissions management systems",
+      "Learning management and structured coursework portals",
+      "Examination workflows and academic analytics"
+    ],
+    "usefulFeatures": ["Role-based faculty/student views", "Attendance logs", "Digital notice boards", "Document uploads"],
+    "potentialWorkflows": ["Application → Review → Enrollment → Timetable Assignment"],
+    "relevantTechnology": ["React", "TypeScript", "Node.js", "PostgreSQL"],
+    "relatedServices": [
+      { "label": "Web Development", "slug": "web-development" },
+      { "label": "Mobile Applications", "slug": "mobile-development" }
+    ]
+  },
+  {
+    "id": "healthcare",
+    "index": "02",
+    "name": "Healthcare",
+    "summary": "Practical digital systems built for clarity and calm execution inside clinics, diagnostic labs, and care networks.",
+    "challenges": [
+      "Long reception queues and manual appointment scheduling",
+      "Time spent locating patient follow-up notes and reports",
+      "Disconnected inventory and lab coordination workflows"
+    ],
+    "possibleSolutions": [
+      "Appointment platforms and queue coordination",
+      "Patient portals and administrative workflows",
+      "Structured healthcare reporting and record organization"
+    ],
+    "usefulFeatures": ["Slot scheduling", "Check-in status board", "Follow-up reminders", "Access-controlled records"],
+    "potentialWorkflows": ["Booking → Check-in → Consultation → Follow-up Summary"],
+    "relevantTechnology": ["React Native", "TypeScript", "Express", "PostgreSQL"],
+    "relatedServices": [
+      { "label": "Mobile Applications", "slug": "mobile-development" },
+      { "label": "UI/UX Design", "slug": "ui-ux-design" }
+    ]
+  },
+  {
+    "id": "pharmaceutical",
+    "index": "03",
+    "name": "Pharmaceutical",
+    "summary": "Structured software approaches for research management, batch visibility, compliance checklists, and field coordination.",
+    "challenges": [
+      "Complex documentation and distributor tracking across regions",
+      "Manual order logging from field representatives",
+      "Difficulty organizing internal SOPs, approvals, and training materials"
+    ],
+    "possibleSolutions": [
+      "Research and document management portals",
+      "Inventory workflows and distributor order systems",
+      "Educational platforms and analytical reporting software"
+    ],
+    "usefulFeatures": ["SOP version index", "Distributor order capture", "Offline field logging", "Batch trace sheets"],
+    "potentialWorkflows": ["Field Visit → Order Entry → Warehouse Verification → Dispatch"],
+    "relevantTechnology": ["React", "Python", "PostgreSQL", "Cloud Services"],
+    "relatedServices": [
+      { "label": "Software Development", "slug": "software-development" },
+      { "label": "AI & Automation", "slug": "ai-solutions" }
+    ]
+  },
+  {
+    "id": "manufacturing",
+    "index": "04",
+    "name": "Manufacturing",
+    "summary": "Focused digital visibility for production planning, raw material tracking, dispatch logs, and quality records.",
+    "challenges": [
+      "Manual shift logs and delayed visibility on floor output",
+      "Tracking raw material consumption and vendor deliveries",
+      "Fragmented dispatch and warranty documentation"
+    ],
+    "possibleSolutions": [
+      "Production scheduling and job-card tracking tools",
+      "Vendor procurement and warehouse dispatch systems",
+      "Tablet-friendly quality inspection checklists"
+    ],
+    "usefulFeatures": ["Shift log capture", "Material ledger", "Inspection sign-off", "Exportable summaries"],
+    "potentialWorkflows": ["Work Order → Floor Logging → Quality Check → Dispatch"],
+    "relevantTechnology": ["React", "Node.js", "PostgreSQL", "Docker"],
+    "relatedServices": [
+      { "label": "Software Development", "slug": "software-development" },
+      { "label": "Cloud Solutions", "slug": "cloud-solutions" }
+    ]
+  },
+  {
+    "id": "retail",
+    "index": "05",
+    "name": "Retail",
+    "summary": "Streamlined store management, catalog tools, and customer inquiry workflows bridging physical counters and digital discovery.",
+    "challenges": [
+      "Disconnected inventory counts across multiple counters or branches",
+      "Manual billing summaries and supplier restock planning",
+      "Limited digital visibility for local repeat customers"
+    ],
+    "possibleSolutions": [
+      "Branch inventory visibility and replenishment tools",
+      "Digital product catalogs and customer loyalty portals",
+      "Daily sales and stock movement dashboards"
+    ],
+    "usefulFeatures": ["SKU lookup", "Low-stock alerts", "Branch transfers", "Simple daily summaries"],
+    "potentialWorkflows": ["Stock Receipt → Counter Sale → Reorder Alert → Vendor PO"],
+    "relevantTechnology": ["React", "Next.js", "Node.js", "MySQL"],
+    "relatedServices": [
+      { "label": "Web Development", "slug": "web-development" },
+      { "label": "Software Development", "slug": "software-development" }
+    ]
+  },
+  {
+    "id": "ecommerce",
+    "index": "06",
+    "name": "E-commerce",
+    "summary": "Clear online storefronts, mobile-ready browsing, order fulfillment tracking, and straightforward customer accounts.",
+    "challenges": [
+      "Slow, cluttered mobile product pages losing prospective buyers",
+      "Manual status updates across packaging, courier handoffs, and returns",
+      "Rigid templates making custom B2B pricing or catalogs difficult"
+    ],
+    "possibleSolutions": [
+      "Custom responsive storefronts and B2B ordering portals",
+      "Order fulfillment panels and courier tracking hooks",
+      "Customer self-service return and inquiry flows"
+    ],
+    "usefulFeatures": ["Fast search & filters", "Clean checkout flow", "Order timeline", "Return tracking"],
+    "potentialWorkflows": ["Browse → Order Placed → Packed → Shipped → Delivered"],
+    "relevantTechnology": ["Next.js", "TypeScript", "Node.js", "PostgreSQL"],
+    "relatedServices": [
+      { "label": "Web Development", "slug": "web-development" },
+      { "label": "UI/UX Design", "slug": "ui-ux-design" }
+    ]
+  },
+  {
+    "id": "professional-services",
+    "index": "07",
+    "name": "Professional Services",
+    "summary": "Clean client experiences and matter-tracking tools for consultancies, legal practices, architects, and advisory firms.",
+    "challenges": [
+      "Managing client onboarding, briefs, and shared files across email",
+      "Tracking project milestones and deliverables consistently",
+      "Communicating credibility through a calm, structured digital presence"
+    ],
+    "possibleSolutions": [
+      "Client onboarding and secure document exchange portals",
+      "Project and engagement tracking software",
+      "Editorial firm websites focused on clarity and inquiries"
+    ],
+    "usefulFeatures": ["Onboarding checklists", "Milestone log", "Shared file index", "Structured enquiry forms"],
+    "potentialWorkflows": ["Enquiry → Brief Review → Engagement → Milestone Delivery"],
+    "relevantTechnology": ["React", "TypeScript", "Node.js", "MongoDB"],
+    "relatedServices": [
+      { "label": "Web Development", "slug": "web-development" },
+      { "label": "UI/UX Design", "slug": "ui-ux-design" }
+    ]
+  },
+  {
+    "id": "enterprise",
+    "index": "08",
+    "name": "Enterprise",
+    "summary": "Dependable internal applications and modern web systems designed around governance, clarity, and multi-team scale.",
+    "challenges": [
+      "Operational bottlenecks created by siloed spreadsheets",
+      "Slow multi-stage approvals across departments or locations",
+      "Outdated customer-facing websites and partner portals"
+    ],
+    "possibleSolutions": [
+      "Custom internal operations and approval software",
+      "Unified reporting dashboards and system integrations",
+      "Role-based policy and knowledge portals"
+    ],
+    "usefulFeatures": ["Role permissions", "Audit trail history", "API bridges", "Scheduled reports"],
+    "potentialWorkflows": ["Request → Department Review → Finance Sign-off → Archive"],
+    "relevantTechnology": ["TypeScript", "Node.js", "PostgreSQL", "Docker"],
+    "relatedServices": [
+      { "label": "Software Development", "slug": "software-development" },
+      { "label": "Cloud Solutions", "slug": "cloud-solutions" }
+    ]
+  },
+  {
+    "id": "media",
+    "index": "09",
+    "name": "Media & Creative",
+    "summary": "Editorial websites, digital archives, production trackers, and streamlined showcase platforms for creative teams.",
+    "challenges": [
+      "Presenting visual portfolios without cluttered templates",
+      "Coordinating briefs, revisions, and asset approvals",
+      "Organizing searchable archives across campaigns and editions"
+    ],
+    "possibleSolutions": [
+      "Editorial-grade brand websites and showcase archives",
+      "Structured client review and production workflow portals",
+      "Fast media delivery with thoughtful typography and layout"
+    ],
+    "usefulFeatures": ["Editorial grids", "Archive filtering", "Revision status log", "Responsive image delivery"],
+    "potentialWorkflows": ["Brief → Draft → Client Review → Publish & Archive"],
+    "relevantTechnology": ["React", "Next.js", "Tailwind CSS", "Cloud Storage"],
+    "relatedServices": [
+      { "label": "UI/UX Design", "slug": "ui-ux-design" },
+      { "label": "Web Development", "slug": "web-development" }
+    ]
+  },
+  {
+    "id": "logistics",
+    "index": "10",
+    "name": "Logistics",
+    "summary": "Clear coordination tools for shipment booking, warehouse handoffs, route records, and delivery confirmation.",
+    "challenges": [
+      "Tracking dispatches across phone calls and paper delivery slips",
+      "Delayed visibility when shipments are held or rerouted",
+      "Manual reconciliation between fleet logs and invoicing"
+    ],
+    "possibleSolutions": [
+      "Shipment tracking and status update portals",
+      "Mobile proof-of-delivery capture tools",
+      "Warehouse dispatch and manifest management software"
+    ],
+    "usefulFeatures": ["Manifest logs", "Milestone status updates", "Proof-of-delivery notes", "Partner portal"],
+    "potentialWorkflows": ["Booking → Manifest → In Transit → Delivery Confirmation"],
+    "relevantTechnology": ["React Native", "Node.js", "PostgreSQL", "REST APIs"],
+    "relatedServices": [
+      { "label": "Mobile Applications", "slug": "mobile-development" },
+      { "label": "Software Development", "slug": "software-development" }
+    ]
+  }
+]

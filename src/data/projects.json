@@ -1,0 +1,92 @@
+[
+  {
+    "slug": "campus-ledger-concept",
+    "index": "01",
+    "name": "Campus Ledger",
+    "label": "Concept Project",
+    "industry": "Education",
+    "type": "Web & Tablet Platform",
+    "shortDescription": "A calm institutional scheduling and academic record concept built to reduce administrative clutter for regional schools and colleges.",
+    "overview": "Campus Ledger is an internal concept study exploring how academic administration tools can replace dense legacy menus with clear daily calendars, attendance capture, and accessible notices. This is a conceptual demonstration—not a deployed client engagement.",
+    "image": "/src/assets/images/work_concept_education_1797667993270.webp",
+    "imageAlt": "Minimalist tablet displaying a clean academic calendar grid resting on warm pale travertine stone",
+    "technologies": ["React", "TypeScript", "Node.js", "PostgreSQL"],
+    "problemStatement": "Many educational institutions juggle separate spreadsheets, paper registers, and chat groups for timetables, attendance, and announcements—creating unnecessary friction for teachers and families alike.",
+    "developmentConsiderations": [
+      "Keep daily attendance usable on modest tablets and mobile networks",
+      "Separate administrative configuration screens from calm teacher views",
+      "Design printable attendance and timetable summaries for offline review"
+    ],
+    "proposedArchitecture": [
+      "Unified academic calendar model linking classes, terms, faculty, and rooms",
+      "Role-scoped views separating administrative oversight from daily teacher actions",
+      "Lightweight mobile-first notice and attendance views engineered for modest connectivity"
+    ],
+    "keyCapabilities": [
+      "Structured weekly timetable builder with conflict alerts",
+      "One-tap daily attendance logging with exportable summaries",
+      "Organized notice board categorized by department and batch"
+    ],
+    "outcomeNote": "Internal concept study only. No client deployment outcomes are claimed."
+  },
+  {
+    "slug": "seva-queue-concept",
+    "index": "02",
+    "name": "Seva Queue",
+    "label": "Concept Project",
+    "industry": "Healthcare",
+    "type": "Mobile & Web Experience",
+    "shortDescription": "A mobile-first clinic appointment and reception queue concept focused on readable schedules and calmer waiting room coordination.",
+    "overview": "Seva Queue is a prototype interface exploring how independent clinics and diagnostic centers can organize appointments, token flow, and follow-up reminders with minimal training for front-desk staff. This is a concept project created to illustrate our product design approach.",
+    "image": "/src/assets/images/work_concept_healthcare_1797667995714.webp",
+    "imageAlt": "Charcoal smartphone resting on warm sandstone beside frosted glass displaying a minimal interface layout",
+    "technologies": ["React Native", "TypeScript", "Express", "PostgreSQL"],
+    "problemStatement": "Walk-in clinics often rely on handwritten slips and phone calls to track appointments, leaving patients unsure of wait times and reception desks overloaded during peak morning hours.",
+    "developmentConsiderations": [
+      "Large touch targets and high-contrast status labels for busy reception desks",
+      "Minimal mandatory intake fields to prevent bottlenecks during peak hours",
+      "Strict data-minimization boundaries protecting sensitive patient details"
+    ],
+    "proposedArchitecture": [
+      "Shared queue ledger synced across reception desk view and patient mobile status",
+      "Minimal state transitions (Booked, Checked In, In Consultation, Completed)",
+      "Structured reminder hooks designed for future SMS or messaging integration"
+    ],
+    "keyCapabilities": [
+      "Simple slot booking and walk-in token assignment",
+      "Clear front-desk queue board legible from arm's length",
+      "Visit history index supporting quick follow-up scheduling"
+    ],
+    "outcomeNote": "Internal concept study only. No live patient or clinic outcomes are claimed."
+  },
+  {
+    "slug": "naksha-flow-concept",
+    "index": "03",
+    "name": "Naksha Flow",
+    "label": "Concept Project",
+    "industry": "Business & Operations",
+    "type": "Custom Software System",
+    "shortDescription": "An architectural workflow and operations workspace concept designed to coordinate approvals, inventory, and project documentation.",
+    "overview": "Naksha Flow demonstrates our approach to building structured internal business software—pairing disciplined data layouts with straightforward approval paths for growing teams. This is an internal demo concept rather than a client case study.",
+    "image": "/src/assets/images/work_concept_operations_1797667995826.webp",
+    "imageAlt": "Overhead view of a slim silver laptop displaying a clean structural blueprint layout beside a brass ruler",
+    "technologies": ["React", "TypeScript", "Node.js", "MongoDB"],
+    "problemStatement": "Small enterprises moving beyond informal coordination often struggle to track who approved a request, which document version is current, and where work is waiting.",
+    "developmentConsiderations": [
+      "Make ownership and current stage unambiguous on every record",
+      "Support keyboard-friendly tables and clean CSV export for accounting",
+      "Avoid rigid workflow assumptions so approval chains stay configurable"
+    ],
+    "proposedArchitecture": [
+      "Modular record system with explicit ownership and timestamped status transitions",
+      "Configurable approval chains aligned with team hierarchy",
+      "Clean export utilities producing printable summaries and CSV archives"
+    ],
+    "keyCapabilities": [
+      "Centralized request intake with clear review queues",
+      "Document reference linking without scattered email attachments",
+      "Readable operational overview focused on pending exceptions"
+    ],
+    "outcomeNote": "Internal concept study only. No commercial deployment metrics are claimed."
+  }
+]
