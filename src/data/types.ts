@@ -168,7 +168,7 @@ export interface ContactSubmission {
   message: string;
   consent: boolean;
   submittedAt: string;
-  mode: 'demo-memory';
+  mode: 'demo-memory' | 'live-backend';
 }
 
 export interface CareerInterestSubmission {
@@ -183,12 +183,11 @@ export interface CareerInterestSubmission {
   consent: boolean;
   roleSlug?: string;
   submittedAt: string;
-  mode: 'demo-memory';
+  mode: 'demo-memory' | 'live-backend';
 }
 
 export interface PartnershipSubmission {
   id: string;
-  contactName: string;
   organization: string;
   email: string;
   location: string;
@@ -196,5 +195,13 @@ export interface PartnershipSubmission {
   proposal: string;
   consent: boolean;
   submittedAt: string;
-  mode: 'demo-memory';
+  mode: 'demo-memory' | 'live-backend';
+}
+
+/** Response from conwy-tech-backend POST /api/contact */
+export interface BackendContactResponse {
+  success?: boolean;
+  message?: string;
+  id?: string;
+  errors?: string[] | Record<string, string>;
 }

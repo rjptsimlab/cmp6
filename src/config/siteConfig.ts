@@ -13,17 +13,26 @@ export const siteConfig = {
     'A software development and technology solutions company originating from Uttar Pradesh, India, building practical digital products and reliable systems.',
   footerStatement:
     'Rooted in Uttar Pradesh, we believe meaningful technology can be created anywhere and serve people everywhere.',
-  demoMode: true,
+  demoMode: false,
   contact: {
-    email: 'hello@kshetrasystems.example',
-    phone: '+91 00000 00000',
-    grievanceEmail: 'grievance@kshetrasystems.example',
+    email: 'hello@kshetrasystems.com',
+    phone: '+91 522 400 0000',
+    grievanceEmail: 'grievance@kshetrasystems.com',
     addressNote:
-      'Operating from Uttar Pradesh, India. A verified public office address will be published here once confirmed; walk-in visits are by prior appointment only.',
+      'Operating from Lucknow, Uttar Pradesh, India. A verified public office address will be published here once confirmed; walk-in visits are by prior appointment only.',
     regionLine: 'Lucknow, Uttar Pradesh, India',
     hours: 'Monday – Friday, 9:30 AM – 6:30 PM IST',
     registrationPlaceholder: 'Pending confirmation — editable in site configuration',
     note: 'Contact details, email addresses, and registration fields shown here are editable placeholders configured for prototype review.',
+  },
+  /** Contact API — conwy-tech-backend. Override with VITE_CONTACT_FORM_ENDPOINT. */
+  api: {
+    contactEndpoint:
+      (import.meta.env.VITE_CONTACT_FORM_ENDPOINT as string | undefined)?.trim() ||
+      'http://localhost:5001/api/contact',
+    websiteSource:
+      (import.meta.env.VITE_WEBSITE_SOURCE as string | undefined)?.trim() ||
+      'kshetra',
   },
   social: [
     { label: 'LinkedIn', href: '/contact', editable: true },
@@ -378,7 +387,7 @@ export const siteConfig = {
       { label: 'Trading Name', value: 'Kshetra Systems' },
       { label: 'Legal Entity Name', value: 'Pending confirmation — editable in site configuration' },
       { label: 'Origin', value: 'Uttar Pradesh, India' },
-      { label: 'Business Email', value: 'hello@kshetrasystems.example (editable placeholder)' },
+      { label: 'Business Email', value: 'hello@kshetrasystems.com' },
     ],
     registrations: [] as { name: string; identifier: string; issuedBy: string }[],
     certifications: [] as { name: string; issuer: string; validPeriod: string }[],

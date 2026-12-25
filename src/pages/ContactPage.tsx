@@ -10,6 +10,7 @@ import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { PageHeader } from '../components/PageHeader';
 import { CompanyContactCard } from '../components/CompanyContactCard';
 import { UttarPradeshMap } from '../components/UttarPradeshMap';
+import { siteConfig } from '../config/siteConfig';
 
 interface FormState {
   fullName: string;
@@ -42,14 +43,16 @@ const projectTypes = [
 
 type FormErrors = Partial<Record<keyof FormState, string>>;
 
+const PHONE_RE = /^[+\d][\d\s\-()]{6,}$/;
+
 export default function ContactPage() {
   const location = useLocation();
-  const passedBrief = (location.state as { briefSummary?: string } | null)?.briefSummary ?? '';
+  const passedBrief =
+    (location.state as { briefSummary?: string } | null)?.briefSummary ?? '';
 
   useDocumentMeta({
     title: 'Project Enquiry & Contact',
-    description:
-      'Start a structured software, web, mobile, or design enquiry with Kshetra Systems in Uttar Pradesh, India.',
+    description: `Start a structured software, web, mobile, or design enquiry with ${siteConfig.name} in ${siteConfig.origin}.`,
     path: '/contact',
   });
 
@@ -83,8 +86,11 @@ export default function ContactPage() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
       next.email = 'Please enter a valid business email address.';
     }
-    if (form.phone.trim() && !/^[+()\d\s-]{7,20}$/.test(form.phone.trim())) {
-      next.phone = 'Please enter a valid phone number.';
+    const phone = form.phone.trim();
+    if (!phone) {
+      next.phone = 'Please enter your phone number.';
+    } else if (!PHONE_RE.test(phone)) {
+      next.phone = 'Please enter a valid phone number (min 7 digits).';
     }
     return next;
   };
@@ -94,7 +100,8 @@ export default function ContactPage() {
     if (!form.service) next.service = 'Please select the service required.';
     if (!form.projectType) next.projectType = 'Please choose a project type.';
     if (!form.message.trim() || form.message.trim().length < 20) {
-      next.message = 'Please share a concise project description (at least 20 characters).';
+      next.message =
+        'Please share a concise project description (at least 20 characters).';
     }
     return next;
   };
@@ -116,13 +123,13 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
-    if (form.honeypot) return; // Silent honeypot guard for future spam protection
+    if (form.honeypot) return;
 
     const s1 = validateStep1();
     const s2 = validateStep2();
     const s3: FormErrors = {};
     if (!form.consent) {
-      s3.consent = 'Please confirm your consent for this prototype review submission.';
+      s3.consent = 'Please confirm your consent to submit this enquiry.';
     }
     const merged = { ...s1, ...s2, ...s3 };
     setErrors(merged);
@@ -154,10 +161,26 @@ export default function ContactPage() {
         message: form.message.trim(),
         consent: form.consent,
       });
-      trackEvent('form_submit_demo', { form: 'enquiry', service: saved.service });
+      trackEvent('form_submit', { form: 'enquiry', service: saved.service });
       setConfirmation(saved);
-    } catch {
-      setSubmitError('Something interrupted submission. Please review your details and try again.');
+    } catch (err) {
+      const e = err as Error & { fieldErrors?: Record<string, string> };
+      if (e.fieldErrors && Object.keys(e.fieldErrors).length > 0) {
+        setErrors(e.fieldErrors as FormErrors);
+        if (e.fieldErrors.fullName || e.fieldErrors.email || e.fieldErrors.phone) {
+          setStep(1);
+        } else if (
+          e.fieldErrors.service ||
+          e.fieldErrors.projectType ||
+          e.fieldErrors.message
+        ) {
+          setStep(2);
+        }
+      }
+      setSubmitError(
+        e.message ||
+          'Something interrupted submission. Please review your details and try again.',
+      );
     } finally {
       setSubmitting(false);
     }
@@ -187,10 +210,10 @@ export default function ContactPage() {
             <div className="flex items-start gap-3 p-4 bg-[#F7F4EE] border border-[#E9E5DE] text-[13.5px] leading-relaxed text-[#5D5C5A]">
               <Info className="w-4 h-4 text-[#9B6140] shrink-0 mt-0.5" aria-hidden="true" />
               <p>
-                <span className="font-semibold text-[#252B3A]">Demo mode:</span> This enquiry flow
-                validates your entries in memory only—no personal data is saved to{' '}
-                <code>localStorage</code> and no email is sent until a production backend is
-                connected.
+                <span className="font-semibold text-[#252B3A]">Confidential:</span> Your details
+                are sent to {siteConfig.name} and stored securely. A member of our team will
+                respond within one business day. We never share your information with third
+                parties.
               </p>
             </div>
 
@@ -204,13 +227,22 @@ export default function ContactPage() {
                   <Check className="w-5 h-5" aria-hidden="true" />
                 </div>
                 <h2 className="text-[24px] font-medium text-[#252B3A]">
-                  Enquiry Validated (Demo Confirmation)
+                  Enquiry Received
                 </h2>
                 <p className="text-[15px] leading-[1.7] text-[#5D5C5A]">
-                  Thank you, <span className="text-[#252B3A] font-medium">{confirmation.fullName}</span>. Your project enquiry regarding{' '}
-                  <span className="text-[#252B3A] font-medium">{confirmation.service}</span> ({confirmation.projectType}) was recorded in temporary demo memory with reference{' '}
-                  <span className="font-medium text-[#252B3A] tabular-nums">{confirmation.id}</span>.
-                  No email has been sent in this prototype preview.
+                  Thank you,{' '}
+                  <span className="text-[#252B3A] font-medium">
+                    {confirmation.fullName}
+                  </span>
+                  . Your project enquiry regarding{' '}
+                  <span className="text-[#252B3A] font-medium">
+                    {confirmation.service}
+                  </span>{' '}
+                  ({confirmation.projectType}) has been recorded with reference{' '}
+                  <span className="font-medium text-[#252B3A] tabular-nums">
+                    {confirmation.id}
+                  </span>
+                  . Our team will respond within one business day.
                 </p>
                 <button
                   type="button"
@@ -241,7 +273,6 @@ export default function ContactPage() {
               </div>
             ) : (
               <div className="space-y-8">
-                {/* Step indicator */}
                 <div
                   className="grid grid-cols-3 border-b border-[#E9E5DE]"
                   aria-label="Enquiry steps"
@@ -276,7 +307,6 @@ export default function ContactPage() {
                 </div>
 
                 <form onSubmit={handleSubmit} noValidate className="space-y-6">
-                  {/* Honeypot field hidden from human users */}
                   <div className="sr-only" aria-hidden="true">
                     <label htmlFor="website-field">Leave blank</label>
                     <input
@@ -285,7 +315,9 @@ export default function ContactPage() {
                       tabIndex={-1}
                       autoComplete="off"
                       value={form.honeypot}
-                      onChange={(e) => setForm({ ...form, honeypot: e.target.value })}
+                      onChange={(e) =>
+                        setForm({ ...form, honeypot: e.target.value })
+                      }
                     />
                   </div>
 
@@ -293,64 +325,97 @@ export default function ContactPage() {
                     <div className="space-y-6">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div className="space-y-2">
-                          <label htmlFor="fullName" className="block text-[13.5px] font-medium text-[#252B3A]">
+                          <label
+                            htmlFor="fullName"
+                            className="block text-[13.5px] font-medium text-[#252B3A]"
+                          >
                             Full Name <span className="text-[#9B6140]">*</span>
                           </label>
                           <input
                             id="fullName"
                             type="text"
                             value={form.fullName}
-                            onChange={(e) => setForm({ ...form, fullName: e.target.value })}
+                            onChange={(e) =>
+                              setForm({ ...form, fullName: e.target.value })
+                            }
                             className={fieldBase}
                             placeholder="Your full name"
                             aria-invalid={Boolean(errors.fullName)}
                           />
-                          {errors.fullName && <p role="alert" className="text-[12.5px] text-[#9B3B2B]">{errors.fullName}</p>}
+                          {errors.fullName && (
+                            <p role="alert" className="text-[12.5px] text-[#9B3B2B]">
+                              {errors.fullName}
+                            </p>
+                          )}
                         </div>
 
                         <div className="space-y-2">
-                          <label htmlFor="email" className="block text-[13.5px] font-medium text-[#252B3A]">
+                          <label
+                            htmlFor="email"
+                            className="block text-[13.5px] font-medium text-[#252B3A]"
+                          >
                             Business Email <span className="text-[#9B6140]">*</span>
                           </label>
                           <input
                             id="email"
                             type="email"
                             value={form.email}
-                            onChange={(e) => setForm({ ...form, email: e.target.value })}
+                            onChange={(e) =>
+                              setForm({ ...form, email: e.target.value })
+                            }
                             className={fieldBase}
                             placeholder="name@company.com"
                             aria-invalid={Boolean(errors.email)}
                           />
-                          {errors.email && <p role="alert" className="text-[12.5px] text-[#9B3B2B]">{errors.email}</p>}
+                          {errors.email && (
+                            <p role="alert" className="text-[12.5px] text-[#9B3B2B]">
+                              {errors.email}
+                            </p>
+                          )}
                         </div>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div className="space-y-2">
-                          <label htmlFor="phone" className="block text-[13.5px] font-medium text-[#252B3A]">
-                            Phone Number
+                          <label
+                            htmlFor="phone"
+                            className="block text-[13.5px] font-medium text-[#252B3A]"
+                          >
+                            Phone Number <span className="text-[#9B6140]">*</span>
                           </label>
                           <input
                             id="phone"
                             type="tel"
+                            autoComplete="tel"
                             value={form.phone}
-                            onChange={(e) => setForm({ ...form, phone: e.target.value })}
+                            onChange={(e) =>
+                              setForm({ ...form, phone: e.target.value })
+                            }
                             className={fieldBase}
                             placeholder="+91"
                             aria-invalid={Boolean(errors.phone)}
                           />
-                          {errors.phone && <p role="alert" className="text-[12.5px] text-[#9B3B2B]">{errors.phone}</p>}
+                          {errors.phone && (
+                            <p role="alert" className="text-[12.5px] text-[#9B3B2B]">
+                              {errors.phone}
+                            </p>
+                          )}
                         </div>
 
                         <div className="space-y-2">
-                          <label htmlFor="company" className="block text-[13.5px] font-medium text-[#252B3A]">
+                          <label
+                            htmlFor="company"
+                            className="block text-[13.5px] font-medium text-[#252B3A]"
+                          >
                             Company / Organization
                           </label>
                           <input
                             id="company"
                             type="text"
                             value={form.company}
-                            onChange={(e) => setForm({ ...form, company: e.target.value })}
+                            onChange={(e) =>
+                              setForm({ ...form, company: e.target.value })
+                            }
                             className={fieldBase}
                             placeholder="Organization name"
                           />
@@ -359,32 +424,44 @@ export default function ContactPage() {
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div className="space-y-2">
-                          <label htmlFor="city" className="block text-[13.5px] font-medium text-[#252B3A]">
+                          <label
+                            htmlFor="city"
+                            className="block text-[13.5px] font-medium text-[#252B3A]"
+                          >
                             City
                           </label>
                           <input
                             id="city"
                             type="text"
                             value={form.city}
-                            onChange={(e) => setForm({ ...form, city: e.target.value })}
+                            onChange={(e) =>
+                              setForm({ ...form, city: e.target.value })
+                            }
                             className={fieldBase}
                             placeholder="e.g. Lucknow, Noida, Bengaluru"
                           />
                         </div>
 
                         <div className="space-y-2">
-                          <label htmlFor="industry" className="block text-[13.5px] font-medium text-[#252B3A]">
+                          <label
+                            htmlFor="industry"
+                            className="block text-[13.5px] font-medium text-[#252B3A]"
+                          >
                             Industry
                           </label>
                           <select
                             id="industry"
                             value={form.industry}
-                            onChange={(e) => setForm({ ...form, industry: e.target.value })}
+                            onChange={(e) =>
+                              setForm({ ...form, industry: e.target.value })
+                            }
                             className={fieldBase}
                           >
                             <option value="">Select industry (optional)</option>
                             {industries.map((ind) => (
-                              <option key={ind.id} value={ind.name}>{ind.name}</option>
+                              <option key={ind.id} value={ind.name}>
+                                {ind.name}
+                              </option>
                             ))}
                             <option value="Other">Other</option>
                           </select>
@@ -408,76 +485,114 @@ export default function ContactPage() {
                     <div className="space-y-6">
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                         <div className="space-y-2">
-                          <label htmlFor="service" className="block text-[13.5px] font-medium text-[#252B3A]">
+                          <label
+                            htmlFor="service"
+                            className="block text-[13.5px] font-medium text-[#252B3A]"
+                          >
                             Required Service <span className="text-[#9B6140]">*</span>
                           </label>
                           <select
                             id="service"
                             value={form.service}
-                            onChange={(e) => setForm({ ...form, service: e.target.value })}
+                            onChange={(e) =>
+                              setForm({ ...form, service: e.target.value })
+                            }
                             className={fieldBase}
                             aria-invalid={Boolean(errors.service)}
                           >
                             <option value="">Select a service</option>
                             {services.map((s) => (
-                              <option key={s.slug} value={s.title}>{s.title}</option>
+                              <option key={s.slug} value={s.title}>
+                                {s.title}
+                              </option>
                             ))}
                             <option value="General Enquiry">General Enquiry</option>
                           </select>
-                          {errors.service && <p role="alert" className="text-[12.5px] text-[#9B3B2B]">{errors.service}</p>}
+                          {errors.service && (
+                            <p role="alert" className="text-[12.5px] text-[#9B3B2B]">
+                              {errors.service}
+                            </p>
+                          )}
                         </div>
 
                         <div className="space-y-2">
-                          <label htmlFor="projectType" className="block text-[13.5px] font-medium text-[#252B3A]">
+                          <label
+                            htmlFor="projectType"
+                            className="block text-[13.5px] font-medium text-[#252B3A]"
+                          >
                             Project Type <span className="text-[#9B6140]">*</span>
                           </label>
                           <select
                             id="projectType"
                             value={form.projectType}
-                            onChange={(e) => setForm({ ...form, projectType: e.target.value })}
+                            onChange={(e) =>
+                              setForm({ ...form, projectType: e.target.value })
+                            }
                             className={fieldBase}
                             aria-invalid={Boolean(errors.projectType)}
                           >
                             <option value="">Select project type</option>
                             {projectTypes.map((type) => (
-                              <option key={type} value={type}>{type}</option>
+                              <option key={type} value={type}>
+                                {type}
+                              </option>
                             ))}
                           </select>
-                          {errors.projectType && <p role="alert" className="text-[12.5px] text-[#9B3B2B]">{errors.projectType}</p>}
+                          {errors.projectType && (
+                            <p role="alert" className="text-[12.5px] text-[#9B3B2B]">
+                              {errors.projectType}
+                            </p>
+                          )}
                         </div>
                       </div>
 
                       <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                         <div className="space-y-2">
-                          <label htmlFor="budget" className="block text-[13.5px] font-medium text-[#252B3A]">
+                          <label
+                            htmlFor="budget"
+                            className="block text-[13.5px] font-medium text-[#252B3A]"
+                          >
                             Estimated Budget
                           </label>
                           <select
                             id="budget"
                             value={form.budget}
-                            onChange={(e) => setForm({ ...form, budget: e.target.value })}
+                            onChange={(e) =>
+                              setForm({ ...form, budget: e.target.value })
+                            }
                             className={fieldBase}
                           >
                             <option value="">Prefer to discuss</option>
                             <option value="Under ₹2 Lakh">Under ₹2 Lakh</option>
-                            <option value="₹2 Lakh – ₹5 Lakh">₹2 Lakh – ₹5 Lakh</option>
-                            <option value="₹5 Lakh – ₹15 Lakh">₹5 Lakh – ₹15 Lakh</option>
+                            <option value="₹2 Lakh – ₹5 Lakh">
+                              ₹2 Lakh – ₹5 Lakh
+                            </option>
+                            <option value="₹5 Lakh – ₹15 Lakh">
+                              ₹5 Lakh – ₹15 Lakh
+                            </option>
                             <option value="Above ₹15 Lakh">Above ₹15 Lakh</option>
                           </select>
                         </div>
 
                         <div className="space-y-2">
-                          <label htmlFor="timeline" className="block text-[13.5px] font-medium text-[#252B3A]">
+                          <label
+                            htmlFor="timeline"
+                            className="block text-[13.5px] font-medium text-[#252B3A]"
+                          >
                             Expected Timeline
                           </label>
                           <select
                             id="timeline"
                             value={form.timeline}
-                            onChange={(e) => setForm({ ...form, timeline: e.target.value })}
+                            onChange={(e) =>
+                              setForm({ ...form, timeline: e.target.value })
+                            }
                             className={fieldBase}
                           >
                             <option value="">Flexible</option>
-                            <option value="Within 1–2 months">Within 1–2 months</option>
+                            <option value="Within 1–2 months">
+                              Within 1–2 months
+                            </option>
                             <option value="3–4 months">3–4 months</option>
                             <option value="6+ months">6+ months</option>
                             <option value="Exploratory">Exploratory</option>
@@ -485,13 +600,21 @@ export default function ContactPage() {
                         </div>
 
                         <div className="space-y-2">
-                          <label htmlFor="preferredContact" className="block text-[13.5px] font-medium text-[#252B3A]">
+                          <label
+                            htmlFor="preferredContact"
+                            className="block text-[13.5px] font-medium text-[#252B3A]"
+                          >
                             Preferred Contact
                           </label>
                           <select
                             id="preferredContact"
                             value={form.preferredContact}
-                            onChange={(e) => setForm({ ...form, preferredContact: e.target.value })}
+                            onChange={(e) =>
+                              setForm({
+                                ...form,
+                                preferredContact: e.target.value,
+                              })
+                            }
                             className={fieldBase}
                           >
                             <option value="Email">Email</option>
@@ -502,19 +625,28 @@ export default function ContactPage() {
                       </div>
 
                       <div className="space-y-2">
-                        <label htmlFor="message" className="block text-[13.5px] font-medium text-[#252B3A]">
+                        <label
+                          htmlFor="message"
+                          className="block text-[13.5px] font-medium text-[#252B3A]"
+                        >
                           Project Description <span className="text-[#9B6140]">*</span>
                         </label>
                         <textarea
                           id="message"
                           rows={6}
                           value={form.message}
-                          onChange={(e) => setForm({ ...form, message: e.target.value })}
+                          onChange={(e) =>
+                            setForm({ ...form, message: e.target.value })
+                          }
                           className={`${fieldBase} resize-y`}
                           placeholder="Outline what you want to build, the main users, and the problem you want solved."
                           aria-invalid={Boolean(errors.message)}
                         />
-                        {errors.message && <p role="alert" className="text-[12.5px] text-[#9B3B2B]">{errors.message}</p>}
+                        {errors.message && (
+                          <p role="alert" className="text-[12.5px] text-[#9B3B2B]">
+                            {errors.message}
+                          </p>
+                        )}
                       </div>
 
                       <div className="pt-2 flex items-center justify-between gap-4">
@@ -541,43 +673,68 @@ export default function ContactPage() {
                   {step === 3 && (
                     <div className="space-y-6">
                       <div className="bg-[#F7F4EE] border border-[#E9E5DE] p-6 md:p-7 space-y-5 text-[14.5px]">
-                        <h3 className="text-[17px] font-medium text-[#252B3A]">Enquiry Summary</h3>
+                        <h3 className="text-[17px] font-medium text-[#252B3A]">
+                          Enquiry Summary
+                        </h3>
                         <dl className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                           <div>
                             <dt className="text-[12px] text-[#6E6B66]">Name</dt>
-                            <dd className="text-[#252B3A] font-medium">{form.fullName}</dd>
+                            <dd className="text-[#252B3A] font-medium">
+                              {form.fullName}
+                            </dd>
                           </div>
                           <div>
                             <dt className="text-[12px] text-[#6E6B66]">Email</dt>
                             <dd className="text-[#252B3A]">{form.email}</dd>
                           </div>
                           <div>
-                            <dt className="text-[12px] text-[#6E6B66]">Organization &amp; City</dt>
+                            <dt className="text-[12px] text-[#6E6B66]">Phone</dt>
+                            <dd className="text-[#252B3A]">{form.phone}</dd>
+                          </div>
+                          <div>
+                            <dt className="text-[12px] text-[#6E6B66]">
+                              Organization &amp; City
+                            </dt>
                             <dd className="text-[#252B3A]">
-                              {[form.company, form.city].filter(Boolean).join(', ') || 'Not specified'}
+                              {[form.company, form.city]
+                                .filter(Boolean)
+                                .join(', ') || 'Not specified'}
                             </dd>
                           </div>
                           <div>
-                            <dt className="text-[12px] text-[#6E6B66]">Preferred Contact</dt>
-                            <dd className="text-[#252B3A]">{form.preferredContact}</dd>
+                            <dt className="text-[12px] text-[#6E6B66]">
+                              Preferred Contact
+                            </dt>
+                            <dd className="text-[#252B3A]">
+                              {form.preferredContact}
+                            </dd>
                           </div>
                           <div>
                             <dt className="text-[12px] text-[#6E6B66]">Service</dt>
-                            <dd className="text-[#252B3A] font-medium">{form.service}</dd>
+                            <dd className="text-[#252B3A] font-medium">
+                              {form.service}
+                            </dd>
                           </div>
                           <div>
-                            <dt className="text-[12px] text-[#6E6B66]">Project Type</dt>
+                            <dt className="text-[12px] text-[#6E6B66]">
+                              Project Type
+                            </dt>
                             <dd className="text-[#252B3A]">{form.projectType}</dd>
                           </div>
                           <div>
-                            <dt className="text-[12px] text-[#6E6B66]">Budget / Timeline</dt>
+                            <dt className="text-[12px] text-[#6E6B66]">
+                              Budget / Timeline
+                            </dt>
                             <dd className="text-[#252B3A]">
-                              {form.budget || 'Prefer to discuss'} · {form.timeline || 'Flexible'}
+                              {form.budget || 'Prefer to discuss'} ·{' '}
+                              {form.timeline || 'Flexible'}
                             </dd>
                           </div>
                         </dl>
                         <div className="pt-4 border-t border-[#E9E5DE]">
-                          <dt className="text-[12px] text-[#6E6B66] mb-1">Project Description</dt>
+                          <dt className="text-[12px] text-[#6E6B66] mb-1">
+                            Project Description
+                          </dt>
                           <dd className="text-[#5D5C5A] whitespace-pre-wrap leading-relaxed">
                             {form.message}
                           </dd>
@@ -589,22 +746,35 @@ export default function ContactPage() {
                           <input
                             type="checkbox"
                             checked={form.consent}
-                            onChange={(e) => setForm({ ...form, consent: e.target.checked })}
+                            onChange={(e) =>
+                              setForm({ ...form, consent: e.target.checked })
+                            }
                             className="mt-1 h-4 w-4 accent-[#252B3A]"
                           />
                           <span>
-                            I confirm that these details may be processed in temporary demo memory to
-                            review this form interaction. See our{' '}
-                            <Link to="/privacy" className="text-[#252B3A] underline underline-offset-2">
+                            I confirm that these details may be processed to
+                            respond to this enquiry. See our{' '}
+                            <Link
+                              to="/privacy"
+                              className="text-[#252B3A] underline underline-offset-2"
+                            >
                               Privacy Policy
                             </Link>
                             .
                           </span>
                         </label>
-                        {errors.consent && <p role="alert" className="text-[12.5px] text-[#9B3B2B]">{errors.consent}</p>}
+                        {errors.consent && (
+                          <p role="alert" className="text-[12.5px] text-[#9B3B2B]">
+                            {errors.consent}
+                          </p>
+                        )}
                       </div>
 
-                      {submitError && <p role="alert" className="text-[13px] text-[#9B3B2B]">{submitError}</p>}
+                      {submitError && (
+                        <p role="alert" className="text-[13px] text-[#9B3B2B]">
+                          {submitError}
+                        </p>
+                      )}
 
                       <div className="pt-2 flex items-center justify-between gap-4">
                         <button
@@ -620,7 +790,7 @@ export default function ContactPage() {
                           disabled={submitting}
                           className="inline-flex items-center justify-center px-8 py-3.5 text-[14px] font-medium text-[#F7F4EE] bg-[#252B3A] hover:bg-[#31384B] disabled:opacity-60 transition-colors rounded-[2px]"
                         >
-                          {submitting ? 'Submitting...' : 'Submit Enquiry (Demo)'}
+                          {submitting ? 'Submitting...' : 'Submit Enquiry'}
                         </button>
                       </div>
                     </div>
@@ -630,18 +800,20 @@ export default function ContactPage() {
             )}
           </div>
 
-          {/* Right side info & brief builder shortcut */}
           <aside className="lg:col-span-5 space-y-8">
             <div className="bg-[#F7F4EE] border border-[#E9E5DE] p-7 md:p-8 space-y-5">
               <div className="space-y-1">
-                <p className="text-[12.5px] text-[#9B6140] font-medium">Optional Preparation</p>
+                <p className="text-[12.5px] text-[#9B6140] font-medium">
+                  Optional Preparation
+                </p>
                 <h2 className="text-[20px] font-medium text-[#252B3A]">
                   Project Requirements Brief
                 </h2>
               </div>
               <p className="text-[14.5px] leading-[1.65] text-[#5D5C5A]">
-                Want to organize objectives, target users, integrations, and constraints before
-                reaching out? Generate a printable PDF brief in minutes.
+                Want to organize objectives, target users, integrations, and
+                constraints before reaching out? Generate a printable PDF brief
+                in minutes.
               </p>
               <Link
                 to="/project-brief"
